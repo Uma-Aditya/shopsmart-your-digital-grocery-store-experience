@@ -1,136 +1,112 @@
-# 🛒 shopsmart-your-digital-grocery-store-experience
+# ShopSmart — MERN E-Commerce Grocery & Retail Store
 
-shopsmart-your-digital-grocery-store-experience is a full-stack E-Commerce web application built using the MERN stack (MongoDB, Express.js, React.js, Node.js). This project includes both user and admin dashboards, product listing, cart functionality, and order management.
+A full-stack e-commerce web application built with MongoDB, Express, React, and Node.js. It provides a customer storefront for browsing products, managing a shopping cart, and placing orders, alongside an admin dashboard for managing products, orders, and users.
 
----
+## Overview
 
-## 🎥 Video Demo
+ShopSmart (also referenced as Shopez in internal comments) implements a standard RESTful e-commerce workflow: customers can register/log in with JWT authentication, browse products, persist cart items in `localStorage`, and submit orders, while administrators can create/update/delete products and update order statuses.
 
-▶️ [Watch Demo on Google Drive](https://drive.google.com/file/d/19TIBzTza5mqvQqxUaAJXcldrt9jD-Qcf/view?usp=drive_link)
+## Features
 
----
+### Implemented
+- **User Authentication:** Registration, login, and profile management using `bcryptjs` and `jsonwebtoken` (`/api/users`).
+- **Product Catalog & Admin CRUD:** Browse product listings and details; administrators can create, update, and delete products (`/api/products`).
+- **Shopping Cart & Order Placement:** Client-side cart persisted in `localStorage`, order submission (`POST /api/orders`), and customer order history (`/api/orders/my`).
+- **Admin Management Views:** Separate admin routes for managing products (`/admin/products`), users (`/admin/users`), and orders (`/admin/orders`).
+- **Database Seeder:** `backend/seed.js` script to populate sample data.
 
-## 📄 Full Documentation
+### Partial / Demo-Only
+- **Simulated Checkout:** `frontend/src/pages/CheckoutPage.js` provides a payment method selector (`Credit Card`, `PayPal`, `Cash on Delivery`) without integrating an external payment gateway, and hardcodes `taxPrice` and `shippingPrice` to `0`.
+- **Starter Components:** Unused template components (`ExampleCard.js`, `HelloWorld.js`) remain in `frontend/src/components/`.
 
-📘 [View Full Project Documentation](https://docs.google.com/document/d/1msB2N33dqSA7NrtTNJzwArgweQCdu3ai/edit?usp=drive_link&ouid=104024728896694154293&rtpof=true&sd=true)
+## Technology Stack
 
----
+- **Backend:** Node.js, Express `^4.18.2`, Mongoose `^8.16.0`, `bcryptjs ^3.0.2`, `jsonwebtoken ^9.0.2`, `cors ^2.8.5`, `dotenv ^16.5.0`, `nodemon ^3.1.10`
+- **Frontend:** React `^19.1.0`, React DOM `^19.1.0`, React Router `^7.6.2`, Axios `^1.10.0`, `react-scripts ^5.0.1`
+- **Database:** MongoDB
 
-## 📌 Features
+## Project Folder Structure
 
-### 👤 User Panel
-- User registration & login
-- Browse products
-- View product details
-- Add to cart and checkout
-- View past orders
-
-### 🛠 Admin Panel
-- Admin login
-- Manage products (CRUD)
-- View and manage orders
-- Manage registered users
-
----
-
-## 📁 Project Structure
-
-```
-shopsmart-your-digital-grocery-store-experience-E-Commerce-MERN/
-│
-├── client/                  # React Frontend
-│   ├── public/
-│   ├── src/
-│   │   ├── components/      # Reusable UI components
-│   │   ├── pages/           # Page-level React components
-│   │   ├── App.js
-│   │   └── index.js
-│   ├── package.json
-│
-├── server/                  # Node + Express Backend
-│   ├── config/              # DB connection
-│   ├── controllers/         # Request handling logic
-│   ├── middleware/          # Authentication, etc.
-│   ├── models/              # Mongoose schemas
-│   ├── routes/              # REST API endpoints
-│   ├── seed.js              # Sample data population
-│   ├── server.js
-│   └── package.json
-│
+```text
+shopsmart-your-digital-grocery-store-experience/
 ├── README.md
-├── .gitignore
-└── Document/               # Additional files (if any)
+├── Documentation-and-Demo video/
+│   └── shopsmart-your-digital-grocery-store-experience.docx
+├── backend/
+│   ├── config/db.js              # Mongoose connection setup
+│   ├── controllers/              # orderController.js, productController.js, userController.js
+│   ├── middleware/authMiddleware.js
+│   ├── models/                   # Order.js, Product.js, User.js
+│   ├── routes/                   # orderRoutes.js, productRoutes.js, userRoutes.js, testRoutes.js
+│   ├── package.json
+│   ├── seed.js
+│   └── server.js                 # Express app entry point (proxy target port 5000)
+└── frontend/
+    ├── package.json              # Create React App config (proxy: http://localhost:5000)
+    ├── public/
+    └── src/
+        ├── App.js
+        ├── index.js
+        ├── components/
+        └── pages/
 ```
 
----
+## Prerequisites
 
-## 🧑‍💻 Technologies Used
+- Node.js and npm
+- MongoDB instance (local or MongoDB Atlas)
 
-| Frontend         | Backend        | Database | Tools         |
-|------------------|----------------|----------|----------------|
-| React.js         | Node.js        | MongoDB  | Git & GitHub   |
-| React Router     | Express.js     | Mongoose | Postman        |
-| Axios            | JWT Auth       |          | Google Drive   |
+## Installation and Setup
 
----
+### 1. Backend
 
-## ⚙️ Installation & Setup
+```bash
+cd backend
+npm install
+```
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/your-username/shopsmart-your-digital-grocery-store-experience-E-Commerce-MERN.git
-   cd shopsmart-your-digital-grocery-store-experience-E-Commerce-MERN
-   ```
+Create `backend/.env`:
 
-2. **Install client dependencies**
-   ```bash
-   cd client
-   npm install
-   ```
+```env
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+PORT=5000
+NODE_ENV=development
+```
 
-3. **Install server dependencies**
-   ```bash
-   cd ../server
-   npm install
-   ```
+### 2. Frontend
 
-4. **Set up environment variables**  
-   Create a `.env` file in the `/server` directory:
-   ```env
-   MONGO_URI=your_mongodb_connection_string
-   JWT_SECRET=your_jwt_secret
-   ```
+```bash
+cd frontend
+npm install
+```
 
-5. **Run the app**
-   ```bash
-   # In client/
-   npm start
+*(Note: Because `frontend/package.json` pairs `react ^19.1.0` with `react-scripts ^5.0.1`, npm may require `--legacy-peer-deps` if peer dependency conflicts occur.)*
 
-   # In server/
-   npm run dev
-   ```
+## How to Run
 
----
+Start the backend server:
 
-## 🙌 Contributing
+```bash
+cd backend
+npm run dev      # or: npm start
+```
 
-Pull requests are welcome! If you find a bug or want to suggest an enhancement, please open an issue or PR.
+Start the frontend development server:
 
----
+```bash
+cd frontend
+npm start
+```
 
-## 📬 Contact
+## Known Limitations
 
-For questions or collaborations:
+- **Connection String Logged to Console:** `backend/server.js` logs `process.env.MONGO_URI` at startup, which can expose database credentials in server logs.
+- **Hardcoded JWT Fallback:** `backend/controllers/userController.js` and `backend/middleware/authMiddleware.js` fall back to `'devsecret'` if `JWT_SECRET` is not set.
+- **Deprecated Mongoose Options:** `backend/config/db.js` passes `useNewUrlParser` and `useUnifiedTopology` (deprecated in Mongoose 8) and catches connection errors without exiting the process.
+- **Backend Test Script Unconfigured:** `backend/package.json` `npm test` exits with `"Error: no test specified"`.
+- **React 19 + CRA 5 Peer Conflict:** `react-scripts 5.0.1` officially targets React 18 while `frontend/package.json` specifies `react ^19.1.0`.
 
-**Author**: UMA ADITYA 
-📧 Email: mohanaditya706@gmail.com 
+## License
 
-
----
-
-## 📌 License
-
-This project is licensed under the MIT License.
-
-
-
+No license file is currently present in this repository.
